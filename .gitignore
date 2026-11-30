@@ -1,0 +1,13 @@
+# Publish ONLY the site. Everything else in this folder stays private:
+# the raw WhatsApp photos and videos, the long recording, and the voice note.
+/*
+!/.gitignore
+!/.nojekyll
+!/index.html
+!/og.jpg
+!/README.md
+!/serve.py
+!/src/
+!/img/
+!/media/
+__pycache__/

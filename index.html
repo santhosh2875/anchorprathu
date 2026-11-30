@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Prathu · Anchor and host for events, weddings and concerts</title>
+  <meta name="description" content="Prathu (Prathosh), stage anchor and host from Chennai. 90+ events, 60+ weddings and receptions, concerts, corporate nights and destination weddings. Book him to host yours." />
+  <meta name="theme-color" content="#141414" />
+  <meta property="og:title" content="Prathu, anchor and host" />
+  <meta property="og:description" content="The voice that runs your stage. 90+ events, 60+ weddings, concerts, corporate and destination weddings." />
+  <meta property="og:type" content="profile" />
+  <meta property="og:url" content="https://santhosh2875.github.io/anchorprathu/" />
+  <meta property="og:image" content="https://santhosh2875.github.io/anchorprathu/og.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Prathu, anchor and host, on stage with a mic" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="canonical" href="https://santhosh2875.github.io/anchorprathu/" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23141414'/%3E%3Ctext x='32' y='47' font-family='Impact,sans-serif' font-size='42' text-anchor='middle' fill='%23e50914'%3EP%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="preload" as="image" href="img/poster/hero.webp" fetchpriority="high" />
+  <link rel="stylesheet" href="src/style.css" />
+</head>
+<body>
+  <a class="skip" href="#rooms">Skip to what he hosts</a>
+
+  <header class="bar is-top" id="bar">
+    <a class="bar__name" href="#top" aria-label="Prathu, back to top">PRATHU</a>
+    <nav class="bar__nav" aria-label="Sections">
+      <a href="#rooms">What he hosts</a>
+      <a href="#stage">On stage</a>
+      <a href="#watch">Watch</a>
+      <a href="#screen">On screen</a>
+    </nav>
+    <a class="bar__cta" id="bar-book" target="_blank" rel="noopener">Book him</a>
+  </header>
+
+  <main id="top">
+    <!-- HERO: him, live, with the mic -->
+    <section class="hero" id="hero" aria-label="Prathu on stage">
+      <img class="hero__ambient" id="hero-ambient" alt="" aria-hidden="true" />
+      <div class="hero__screen">
+        <img class="hero__poster" id="hero-poster" alt="Prathu on stage with a mic, pointing at the crowd" fetchpriority="high" />
+        <video class="hero__video" id="hero-video" playsinline preload="auto" aria-hidden="true"></video>
+        <button class="hero__sound" id="hero-sound" type="button" aria-pressed="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path class="spk" d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path class="on" d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.6 7.6 0 0 1 0 11"/><path class="off" d="m16 9.5 5 5m0-5-5 5"/></svg>
+          <span>Sound on</span>
+        </button>
+      </div>
+      <div class="hero__wash"></div>
+      <div class="hero__inner">
+        <p class="hero__line" data-bind="line"></p>
+        <h1 class="hero__name">PRATHU</h1>
+        <p class="hero__tag" data-bind="tagline"></p>
+        <div class="hero__cta">
+          <a class="btn btn--beam" id="hero-book" target="_blank" rel="noopener">Book Prathu to host</a>
+          <a class="btn btn--ghost" href="#watch">Watch him live</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- LED ticker: the signage of his world -->
+    <div class="ticker" aria-hidden="true"><div class="ticker__track" id="ticker"></div></div>
+
+    <!-- Intro + the numbers -->
+    <section class="intro" aria-label="About Prathu">
+      <p class="intro__lead" data-bind="intro"></p>
+      <div class="stats" id="stats"></div>
+    </section>
+
+    <!-- What he hosts: photo grid -->
+    <section class="sec" id="rooms">
+      <header class="sec__head">
+        <h2>He'll run your room</h2>
+        <p class="sec__sub">Six kinds of stage, one job: keep the crowd with you from the first word to the last.</p>
+      </header>
+      <div class="hostgrid" id="hostgrid"></div>
+    </section>
+
+    <!-- On stage: two sliding photo rows -->
+    <section class="sec sec--bleed" id="stage">
+      <header class="sec__head">
+        <h2>On stage</h2>
+        <p class="sec__sub">Drag or swipe the rows. Tap a photo to open it.</p>
+      </header>
+      <div class="marquee" id="marquee">
+        <div class="marquee__row" data-dir="1"></div>
+        <div class="marquee__row" data-dir="-1"></div>
+      </div>
+    </section>
+
+    <!-- Watch -->
+    <section class="sec sec--bleed" id="watch">
+      <header class="sec__head">
+        <h2>Watch him work</h2>
+        <p class="sec__sub">Real moments from real events. Tap to play with sound.</p>
+      </header>
+      <div class="clips" id="clips"></div>
+    </section>
+
+    <!-- On screen: actor, kept short -->
+    <section class="sec" id="screen">
+      <header class="sec__head">
+        <h2>Also on screen</h2>
+        <p class="sec__sub" data-bind="acting-note"></p>
+      </header>
+      <div class="films" id="films"></div>
+      <a class="textlink" id="acting-site" target="_blank" rel="noopener">See his acting portfolio</a>
+    </section>
+
+    <!-- Booking -->
+    <section class="book" id="book">
+      <div class="book__inner">
+        <h2 class="book__h">Get him on your stage.</h2>
+        <p class="book__p">Send the date, the city and the kind of event. He'll take it from there.</p>
+        <ul class="ways" id="ways"></ul>
+        <button class="btn btn--ghost btn--copy" type="button" id="copy">Copy all contact details</button>
+        <p class="book__base" data-bind="base"></p>
+      </div>
+    </section>
+  </main>
+
+  <a class="fab is-hidden" id="fab" target="_blank" rel="noopener" aria-label="WhatsApp Prathu to book"></a>
+
+  <footer class="foot">
+    <p><b>Prathu</b> (Prathosh), anchor and host, Chennai</p>
+    <p class="foot__dim">Photos from live events, used with permission. <span data-bind="credit"></span></p>
+  </footer>
+
+  <!-- Photo viewer -->
+  <div class="viewer" id="viewer" hidden role="dialog" aria-modal="true" aria-label="Photo viewer">
+    <button class="viewer__close" id="v-close" type="button" aria-label="Close">×</button>
+    <button class="viewer__nav viewer__nav--prev" id="v-prev" type="button" aria-label="Previous photo">‹</button>
+    <img id="v-img" alt="" />
+    <button class="viewer__nav viewer__nav--next" id="v-next" type="button" aria-label="Next photo">›</button>
+    <p class="viewer__count" id="v-count"></p>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>
