@@ -29,7 +29,7 @@ To open it on your phone on the same Wi-Fi: `python -I serve.py 5190 0.0.0.0`, t
    Browsers never let a page start sound by itself on a first visit, so if one blocks it, the video
    plays muted and the sound turns on at the visitor's first tap, click or key press. A *Mute* button
    stays, and the video pauses when scrolled away or when the tab is hidden. It loops between 2.4s and 25.9s so the dark opener and the
-   videographer's end logo never show (credited in the footer).
+   videographer's end logo never show.
 2. **LED ticker** — his credits scrolling like event signage.
 3. **Intro + numbers** — counted up once.
 4. **He'll run your room** — a photo grid of his six kinds of stage, sized by importance

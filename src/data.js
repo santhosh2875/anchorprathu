@@ -26,7 +26,6 @@ export const HERO = {
   start: 9.0,
   loopFrom: 2.4,
   loopTo: 25.9,
-  credit: 'Hero video by iGlow Studioz',
 };
 
 // The LED ticker under the hero: the signage of his world.

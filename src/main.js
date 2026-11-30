@@ -19,7 +19,7 @@ const ICON = {
 };
 
 // ---------- text ----------
-const binds = { line: HOST.line, tagline: HOST.tagline, intro: HOST.intro, base: HOST.base, 'acting-note': ACTING.note, credit: HERO.credit };
+const binds = { line: HOST.line, tagline: HOST.tagline, intro: HOST.intro, base: HOST.base, 'acting-note': ACTING.note };
 document.querySelectorAll('[data-bind]').forEach((el) => (el.textContent = binds[el.dataset.bind] ?? ''));
 ['#hero-book', '#bar-book', '#fab'].forEach((s) => ($(s).href = WA));
 $('#fab').innerHTML = ICON.wa;
