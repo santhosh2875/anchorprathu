@@ -48,13 +48,18 @@ function loadHero(thenPlay = true) {
   }, { once: true });
   hv.src = HERO.src;
 }
+// soundBlocked: the browser refused sound, so stay muted until the visitor taps. Without this,
+// a second start attempt would un-mute the playing video and the browser would pause it.
+let soundBlocked = false, starting = false;
 function playHero() {
-  if (!canPlay()) return;
-  hv.muted = userMuted;
-  hv.play().catch(() => {
-    if (hv.muted) return setSoundLabel();          // even muted play refused (e.g. low-power mode)
-    hv.muted = true;                               // sound refused: play muted for now…
-    hv.play().catch(() => setSoundLabel());
+  if (!canPlay() || !hv.paused || starting) return; // already playing, or a start is in progress
+  starting = true;
+  hv.muted = userMuted || soundBlocked;
+  hv.play().then(() => { starting = false; }, () => {
+    if (hv.muted) { starting = false; return setSoundLabel(); } // even muted play refused (e.g. low-power mode)
+    soundBlocked = true;                           // sound refused: play muted for now…
+    hv.muted = true;
+    hv.play().catch(() => setSoundLabel()).finally(() => { starting = false; });
     armSound();                                    // …and turn it on at the first interaction
   });
 }
@@ -69,9 +74,10 @@ function soundOnFirstTouch(e) {
   if (e.target.closest?.('#hero-sound')) return;   // the mute button handles itself
   armSound.on = false;
   SOUND_EVENTS.forEach((t) => removeEventListener(t, soundOnFirstTouch, true));
+  soundBlocked = false;                            // a real tap: the browser now allows sound
   if (userMuted) return;
   hv.muted = false;
-  if (canPlay()) hv.play().catch(() => {});
+  if (hv.paused && canPlay()) hv.play().catch(() => {});
   setSoundLabel();
 }
 function setSoundLabel() {
@@ -86,7 +92,7 @@ hv.addEventListener('ended', () => { hv.currentTime = HERO.loopFrom; hv.play().c
 // the button: mute / unmute (play() must run inside the tap itself, or iPhones won't allow sound)
 hs.addEventListener('click', () => {
   if (!heroLoaded) loadHero(false);
-  if (hv.paused || hv.muted) { userMuted = false; hv.muted = false; hv.play().catch(() => {}); }
+  if (hv.paused || hv.muted) { userMuted = false; soundBlocked = false; hv.muted = false; hv.play().catch(() => {}); }
   else { userMuted = true; hv.muted = true; }
   setSoundLabel();
 });
