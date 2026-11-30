@@ -48,6 +48,12 @@ All words, photos and clips live in **`src/data.js`**.
 - Videos: `media/`. Poster frames (exact frames from each clip) are in `img/poster/`.
   If you change the hero clip, also update `HERO.start`, `loopFrom`, `loopTo` and its poster.
 
+## Updating (important)
+Phones keep copies of the files for up to 10 minutes. So every file link carries a version,
+like `?v=20261130-3`. **When you change `src/style.css`, `src/main.js`, `src/data.js` or the hero
+poster, change that version everywhere** (search for `?v=` in `index.html`, `src/main.js`
+and `src/data.js`) so visitors get the new files straight away.
+
 ## Design
 A streaming-app look in black and red, the same colors as his acting site so the two
 feel like one family: `#141414` background, `#1f1f1f` cards, white text, grey `#b3b3b3`,

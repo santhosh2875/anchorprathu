@@ -20,7 +20,7 @@ export const HOST = {
 // The hero video. It plays from the start and loops before the end logo.
 export const HERO = {
   src: 'media/hero.mp4',
-  poster: 'img/poster/hero.webp',     // the exact frame at `start`, so there's no jump
+  poster: 'img/poster/hero.webp?v=20261130-3',     // the exact frame at `start`, so there's no jump
   ambient: 'img/poster/hero-ambient.webp',
   start: 0,          // plays from the very beginning
   loopFrom: 0,       // and loops back to the beginning

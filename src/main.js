@@ -1,4 +1,4 @@
-import { HOST, HERO, TICKER, STATS, HOSTS, PHOTO_ROWS, PHOTOS, CLIPS, ACTING } from './data.js';
+import { HOST, HERO, TICKER, STATS, HOSTS, PHOTO_ROWS, PHOTOS, CLIPS, ACTING } from './data.js?v=20261130-3';
 
 const $ = (s, r = document) => r.querySelector(s);
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -56,7 +56,7 @@ function playHero() {
   starting = true;
   hv.muted = userMuted || soundBlocked;
   hv.play().then(() => { starting = false; }, () => {
-    if (hv.muted) { starting = false; return setSoundLabel(); } // even muted play refused (e.g. low-power mode)
+    if (hv.muted) { starting = false; setSoundLabel(); armSound(); return; } // even muted autoplay refused (iPhone Low Power Mode, some in-app browsers): the first tap starts it
     soundBlocked = true;                           // sound refused: play muted for now…
     hv.muted = true;
     hv.play().catch(() => setSoundLabel()).finally(() => { starting = false; });
@@ -76,6 +76,7 @@ function soundOnFirstTouch(e) {
   SOUND_EVENTS.forEach((t) => removeEventListener(t, soundOnFirstTouch, true));
   soundBlocked = false;                            // a real tap: the browser now allows sound
   if (userMuted) return;
+  if (!heroLoaded) loadHero(false);                // reduced motion / data saver: the video waits for this tap
   hv.muted = false;
   if (hv.paused && canPlay()) hv.play().catch(() => {});
   setSoundLabel();
@@ -96,7 +97,7 @@ hs.addEventListener('click', () => {
   else { userMuted = true; hv.muted = true; }
   setSoundLabel();
 });
-if (reduce || saveData) hsLabel.textContent = 'Play video'; // reduced motion / data saver: no autoplay
+if (reduce || saveData) { hsLabel.textContent = 'Play video'; armSound(); } // reduced motion / data saver: no autoplay; the first tap starts it
 else loadHero(true);
 // pause when scrolled away or the tab is hidden; resume (with sound) when back
 new IntersectionObserver(([e]) => {
