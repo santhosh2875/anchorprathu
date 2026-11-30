@@ -25,11 +25,11 @@ To open it on your phone on the same Wi-Fi: `python -I serve.py 5190 0.0.0.0`, t
 
 ## Sections
 1. **Hero** — him live on video. Phones: full-screen. Desktop (1000px+): the video plays on a
-   glowing "LED screen" beside the giant wordmark. Starts on his strongest frame, **with sound**.
+   glowing "LED screen" beside the giant wordmark. Plays from the beginning, **with sound**.
    Browsers never let a page start sound by itself on a first visit, so if one blocks it, the video
    plays muted and the sound turns on at the visitor's first tap, click or key press. A *Mute* button
-   stays, and the video pauses when scrolled away or when the tab is hidden. It loops between 2.4s and 25.9s so the dark opener and the
-   videographer's end logo never show.
+   stays, and the video pauses when scrolled away or when the tab is hidden. It loops back to the start just before the
+   videographer's end logo.
 2. **LED ticker** — his credits scrolling like event signage.
 3. **Intro + numbers** — counted up once.
 4. **He'll run your room** — a photo grid of his six kinds of stage, sized by importance

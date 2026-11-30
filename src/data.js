@@ -17,15 +17,14 @@ export const HOST = {
   followers: '147K',
 };
 
-// The hero video. It starts on the strongest frame (him pointing into the camera) and loops
-// between loopFrom and loopTo, which keeps the dark opener and the end logo out of the loop.
+// The hero video. It plays from the start and loops before the end logo.
 export const HERO = {
   src: 'media/hero.mp4',
   poster: 'img/poster/hero.webp',     // the exact frame at `start`, so there's no jump
   ambient: 'img/poster/hero-ambient.webp',
-  start: 9.0,
-  loopFrom: 2.4,
-  loopTo: 25.9,
+  start: 0,          // plays from the very beginning
+  loopFrom: 0,       // and loops back to the beginning
+  loopTo: 25.9,      // stops just before the videographer's logo at the end
 };
 
 // The LED ticker under the hero: the signage of his world.
